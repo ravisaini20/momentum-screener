@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About the momentum screener</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#1c2420;--mute:#5d6963;--line:#dde2de;--accent:#17614a;--soft:#e6f1ec;--warn:#fbf1dc;--warnink:#6b4a0c}
+@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b211e;--ink:#e8ede9;--mute:#9aa8a0;--line:#2f3833;--accent:#6fc9a6;--soft:#1f3229;--warn:#33290f;--warnink:#f0d391}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:32px 18px 60px}
+h1{font-size:30px;line-height:1.2;margin:14px 0 10px}h2{font-size:21px;margin:38px 0 8px}p{margin:8px 0}a{color:var(--accent)}li{margin:6px 0}
+figure{margin:16px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}svg{display:block;width:100%;min-width:640px;height:auto}figcaption{font-size:14px;color:var(--mute);margin-top:10px}svg text{font:13px system-ui,sans-serif;fill:currentColor}svg .b{font-weight:600;font-size:14px}svg .m{fill:var(--mute)}
+code{background:var(--soft);padding:2px 6px;border-radius:5px;font-size:15px;overflow-wrap:anywhere}.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}th{font-size:14px;color:var(--mute)}th:first-child,td:first-child{text-align:left}
+.note{background:var(--warn);color:var(--warnink);padding:12px 16px;border-radius:8px}
+</style></head><body><main>
+<a href="/" id="back">Back to the screener</a>
+<h1>What this tool does and how it works</h1>
+<p>It ranks NSE stocks by how much they rose over the past year, so you can pick a stock to buy with a CNC (delivery) order and hold for about 30 days. The idea is to look at the top 3 first, then ranks 4 and 5. It never places orders.</p>
+
+<h2>From raw data to your list</h2>
+<figure><svg viewBox="0 0 800 270" role="img" aria-label="NSE lists and Kite prices feed a score, the score gives a ranking, and the ranking goes to the page. Trendlyne SWOT counts go straight to the page and do not affect the ranking.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"><path d="M160 50H205V88H248"/><path d="M160 140H205V108H248"/><path d="M400 98H448"/><path d="M600 98H648"/><path d="M160 230H720V134"/></g>
+<g fill="none" stroke="currentColor"><rect x="10" y="22" width="150" height="56" rx="8"/><rect x="10" y="112" width="150" height="56" rx="8"/><rect x="10" y="202" width="150" height="56" rx="8"/><rect x="450" y="66" width="150" height="64" rx="8"/><rect x="650" y="66" width="140" height="64" rx="8"/></g><rect x="250" y="66" width="150" height="64" rx="8" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+<g text-anchor="middle"><text class="b" x="85" y="46">NSE</text><text class="m" x="85" y="65">index members</text><text class="b" x="85" y="136">Kite</text><text class="m" x="85" y="155">daily prices</text><text class="b" x="85" y="226">Trendlyne</text><text class="m" x="85" y="245">SWOT counts</text><text class="b" x="325" y="94">Score</text><text class="m" x="325" y="113">11-month rise</text><text class="b" x="525" y="94">Rank</text><text class="m" x="525" y="113">highest first</text><text class="b" x="720" y="94">Your page</text><text class="m" x="720" y="113">top 10</text><text class="m" x="440" y="222">shown for the 10 listed stocks, never changes the rank</text></g></svg>
+<figcaption>Only price decides the rank. SWOT is extra information beside it.</figcaption></figure>
+
+<h2>How the score is worked out</h2>
+<figure><svg viewBox="0 0 800 290" role="img" aria-label="Example price line. The score covers the period from 12 months ago to 1 month ago. The latest month is skipped, and the 30-day hold comes after today.">
+<rect x="50" y="40" width="500" height="190" fill="var(--soft)"/><path d="M50 200C95 190 110 206 145 186S205 176 235 160S290 166 325 138S390 128 425 104S500 96 550 74L575 84L605 66" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="currentColor"><line x1="50" y1="40" x2="50" y2="230" stroke-dasharray="4 4"/><line x1="550" y1="40" x2="550" y2="230" stroke-width="2"/><line x1="605" y1="40" x2="605" y2="230" stroke-width="2"/><line x1="40" y1="230" x2="780" y2="230"/></g><rect x="605" y="40" width="165" height="190" fill="none" stroke="currentColor" stroke-dasharray="2 5"/>
+<circle cx="50" cy="200" r="5" fill="var(--accent)"/><circle cx="550" cy="74" r="5" fill="var(--accent)"/>
+<text x="50" y="252">12 months ago</text><text x="556" y="252" text-anchor="end">1 month ago</text><text x="605" y="252">Today</text><text class="b" x="300" y="64" text-anchor="middle">Counted in the score</text><text class="b" x="687" y="128" text-anchor="middle">You hold here</text><text class="m" x="687" y="147" text-anchor="middle">about 30 days, unknown</text><text class="m" x="577" y="280" text-anchor="middle">skipped month</text><path d="M577 268V234" stroke="currentColor" fill="none"/></svg>
+<figcaption>Example line, not a real stock. Score = price 1 month ago ÷ price 12 months ago, minus 1. A stock that went from ₹100 to ₹180 scores +80%. The latest month is skipped because stocks that have just jumped often pull back.</figcaption></figure>
+<p>To check one stock, type it in <b>Look up any stock</b>. You get its score, whether it passes, its rank in each index, Trendlyne's live SWOT box and its score chart. It covers the current Nifty 500.</p>
+<p>Click <b>chart</b> beside any stock to see the same picture with its real prices, including the score cutoff date and the last date fetched. You can switch to 6 months, 2, 5 or 10 years, the whole history, or your own dates. Only the shaded period counts in the score.</p>
+
+<h2>What to do each month</h2>
+<ol><li>Start the tool. Windows: double-click <code>START.bat</code>. Linux: open Momentum Screener from the app menu, or run <code>python3 app.py</code></li><li>If it asks, press Enter and sign in. The login lasts about a day. <b>Login needs a KITE account.</b></li><li>Click <b>Refresh data</b> and wait about 3 minutes.</li><li>Look at the top 3, their charts and SWOT counts (click S, W, O or T to sort), and check for upcoming results or news.</li><li>If you buy, note the date. The test sold after 21 trading days, about a month.</li></ol>
+
+<h2>What the backtest found</h2>
+<p>30-day holds from 2022 to 2026, Nifty 200, after trading costs and before tax:</p>
+<div class="w"><table><thead><tr><th>What you hold</th><th>Made money</th><th>Average</th><th>Lost over 10%</th><th>Worst</th></tr></thead><tbody><tr><td>Only the #1 stock</td><td>47%</td><td>+1.2%</td><td>21%</td><td>-47%</td></tr><tr><td>Top 3, split equally</td><td>57%</td><td>+2.5%</td><td>12%</td><td>-31%</td></tr><tr><td>Top 10, split equally</td><td>64%</td><td>+2.8%</td><td>6%</td><td>-22%</td></tr></tbody></table></div>
+<p class="note"><b>Real results would probably be weaker.</b> The test used the December 2026 list of Nifty 200 members, which leaves out companies that did badly and dropped out. NSE's own Nifty200 Momentum 30 index returned 7.6% a year over the same period, less than the Nifty 200's 9.1%.</p>
+
+<h2>What it doesn't know</h2>
+<ul><li>News, results dates, or whether a company is good value.</li><li>Whether SWOT counts help. That was never tested.</li><li>How the Midcap, Smallcap, Next 50 and Nifty 500 lists perform. Only the Nifty 50, 100 and 200 were tested.</li></ul>
+
+<h2>If you want to change it</h2>
+<ul><li><code>config.json</code>: score dates, list length and dropdown choices</li><li><code>template.html</code>: the main page and chart</li><li><code>screener.py</code>: download and ranking</li><li><code>app.py</code>: the local page, Refresh button and SWOT lookup</li></ul>
+<p>Changing the score dates means the backtest results above no longer apply. Built in December 2026.</p>
+</main><script>if(!location.protocol.startsWith('http'))document.getElementById('back').href='output/index.html'</script></body></html>

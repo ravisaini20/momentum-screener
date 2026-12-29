@@ -1,0 +1,18 @@
+{
+  "lookback_days": 252,
+  "skip_days": 21,
+  "hold_days": 21,
+  "top": 10,
+  "max_one_day_move": 0.35,
+  "low_turnover_crore": 10,
+  "default_filter": "nifty200",
+  "indices": {
+    "nifty50": "Nifty 50",
+    "niftynext50": "Nifty Next 50",
+    "nifty100": "Nifty 100",
+    "nifty200": "Nifty 200",
+    "niftymidcap150": "Nifty Midcap 150",
+    "niftysmallcap250": "Nifty Smallcap 250",
+    "nifty500": "Nifty 500"
+  }
+}
